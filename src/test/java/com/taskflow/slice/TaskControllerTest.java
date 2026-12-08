@@ -21,6 +21,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -108,6 +109,22 @@ class TaskControllerTest {
                 .andExpect(jsonPath("$.status").value(404));
     }
 
+    @Test
+    void getOverdueTasks_retorna200ConListaEnOrden() throws Exception {
+        LocalDate hoy = LocalDate.now();
+        when(taskService.vencidas()).thenReturn(List.of(
+                tareaConFecha(1L, "Vencida primero", hoy.minusDays(5)),
+                tareaConFecha(2L, "Vencida después", hoy.minusDays(2))));
+
+        mockMvc.perform(get("/tasks/overdue"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].title").value("Vencida primero"))
+                .andExpect(jsonPath("$[0].dueDate").value(hoy.minusDays(5).toString()))
+                .andExpect(jsonPath("$[1].title").value("Vencida después"))
+                .andExpect(jsonPath("$[1].dueDate").value(hoy.minusDays(2).toString()));
+    }
+
     // ==================== Escritura (la validación y el advice SÍ viven en el slice) ====================
 
     @Test
@@ -186,6 +203,15 @@ class TaskControllerTest {
     private Task tareaCon(Long id, String title, TaskStatus status, Long projectId) {
         try {
             return new Task(id, title, "desc", status, Priority.MED, projectId, 1L, null);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
+    }
+
+    private Task tareaConFecha(Long id, String title, LocalDate dueDate) {
+        try {
+            return new Task(id, title, "desc", TaskStatus.IN_PROGRESS, Priority.MED,
+                    1L, 1L, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
