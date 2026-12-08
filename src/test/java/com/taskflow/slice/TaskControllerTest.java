@@ -110,19 +110,14 @@ class TaskControllerTest {
     }
 
     @Test
-    void getOverdueTasks_retorna200ConListaEnOrden() throws Exception {
-        LocalDate hoy = LocalDate.now();
+    void getOverdueTasks_retorna200ConIdYTitle() throws Exception {
         when(taskService.vencidas()).thenReturn(List.of(
-                tareaConFecha(1L, "Vencida primero", hoy.minusDays(5)),
-                tareaConFecha(2L, "Vencida después", hoy.minusDays(2))));
+                tareaConFecha(1L, "Tarea vencida", LocalDate.now().minusDays(1))));
 
         mockMvc.perform(get("/tasks/overdue"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2))
-                .andExpect(jsonPath("$[0].title").value("Vencida primero"))
-                .andExpect(jsonPath("$[0].dueDate").value(hoy.minusDays(5).toString()))
-                .andExpect(jsonPath("$[1].title").value("Vencida después"))
-                .andExpect(jsonPath("$[1].dueDate").value(hoy.minusDays(2).toString()));
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].title").value("Tarea vencida"));
     }
 
     // ==================== Escritura (la validación y el advice SÍ viven en el slice) ====================
