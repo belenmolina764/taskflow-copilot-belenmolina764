@@ -1,4 +1,4 @@
-Tareas vencidas (REST):          1 -> 7
-Issues creados (transcript):     0
-Issues Tarea vencida (GitHub):   0
-Issues Limpieza urgente:        0
+Tareas vencidas (REST):          1
+Issues creados (transcript):     1
+Issues Tarea vencida (GitHub):   1
+issues 'Limpieza urgente': 0
