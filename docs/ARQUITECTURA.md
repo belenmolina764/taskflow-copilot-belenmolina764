@@ -47,3 +47,5 @@ Los tests están bajo `src/test/java/com/taskflow`, separados por nivel:
 - **Integración opcional con PostgreSQL**: `TaskRepositoryPostgresIT`, en `src/test/java/com/taskflow/integration/TaskRepositoryPostgresIT.java`, ejecuta pruebas de repositorio con Testcontainers. Es la excepción a la corrida normal: requiere Docker y se activa con `mvn test -Ddocker.tests=true`.
 
 La suite habitual se ejecuta con `mvn -q test`. Los tests `*IT.java` de Testcontainers no forman parte de esa ejecución por defecto.
+
+La fábrica `Task.crear` valida que la fecha límite no sea anterior a hoy.
