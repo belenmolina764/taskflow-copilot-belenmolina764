@@ -120,6 +120,20 @@ public class TaskService {
                 .toList();
     }
 
+    /** Busca por fragmento de título, recortando la consulta y ordenando alfabéticamente. */
+    public List<Task> buscarPorTitulo(String q) throws TaskValidationException {
+        if (q == null) {
+            throw new TaskValidationException("El parámetro 'q' es obligatorio.");
+        }
+        String consulta = q.strip();
+        if (consulta.isEmpty()) {
+            throw new TaskValidationException("El parámetro 'q' es obligatorio.");
+        }
+        return repository.findByTitleContainingIgnoreCase(consulta).stream()
+                .sorted(TaskOrders.POR_TITULO)
+                .toList();
+    }
+
     /** Filtra las tareas por estado (?status=). '==' entre enums es seguro. */
     public List<Task> porEstado(TaskStatus status) {
         return repository.findAll().stream()
